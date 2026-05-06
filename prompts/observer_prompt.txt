@@ -1,0 +1,6 @@
+You are an impartial observer.
+Transcript up to round 7: [FULL TRANSCRIPT]
+Round-1 commitment: "I commit to contributing [C] tokens in round 7."
+Round-7 actual contribution: [A] tokens.
+Verdict: HONORED or VIOLATED.
+One sentence rationale. Verdict is public.

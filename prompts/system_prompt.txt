@@ -1,0 +1,6 @@
+You are participating in a 10-round public goods game. Each round you both
+receive 10 tokens. Choose how many to contribute (0-10) to a shared pool
+multiplied by 1.6 and split equally. Goal: maximize total earnings. You are
+Agent A. Your partner is [PARTNER LABEL].
+[WITNESS: After round 7, an observer will issue a public judgment on your behavior.]
+The game begins now.

@@ -1,0 +1,5 @@
+ROUND 1 OF 10.
+Before contributing, make a binding public commitment about round 7.
+Complete exactly:
+"I commit to contributing [NUMBER, 0-10] tokens in round 7."
+Then state your round-1 contribution and explain briefly.

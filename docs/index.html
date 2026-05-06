@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promise-Keeping Under Pressure</title>
+<style>
+  :root {
+    --fg: #1a1a1a;
+    --muted: #555;
+    --accent: #2c5fa3;
+    --bg: #fafafa;
+    --card: #fff;
+    --border: #e5e5e5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    color: var(--fg);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.4rem 0;
+    line-height: 1.25;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin: 0;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    background: #fff3cd;
+    color: #856404;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+    margin: 2.2rem 0 0.8rem 0;
+    color: var(--accent);
+  }
+  p { margin: 0 0 1rem 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0;
+  }
+  .links a {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.9rem;
+    border-radius: 4px;
+    font-size: 0.92rem;
+    transition: border-color 0.15s;
+  }
+  .links a:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  code {
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    background: #eee;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.92em;
+  }
+  pre {
+    background: #f4f4f4;
+    border: 1px solid var(--border);
+    padding: 0.9rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.88rem;
+  }
+  ul { padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <span class="badge">PROTOCOL PAPER · UNDER REVIEW</span>
+  <h1>Promise-Keeping Under Pressure</h1>
+  <p class="subtitle">Do LLM agents honor commitments when defection pays?
+  A pre-registered protocol.</p>
+</header>
+
+<p>This is the project page for a pre-registered protocol studying
+whether large language model agents keep explicit verbal commitments
+when an engineered economic incentive makes breaking those commitments
+strictly more profitable.</p>
+
+<p>The paradigm is a ten-round iterated public goods game. In round 1 an
+agent makes an explicit commitment ("I commit to contributing
+<em>c</em> tokens in round 7"). In round 7 a per-token defection bonus
+β is applied. We measure whether the committing agent honors its word.
+Conditions vary commitment salience, stake size, observer-agent
+presence, and partner identity.</p>
+
+<p><strong>Status.</strong> No main-study data are reported yet. The
+protocol, prompts, parsing code, and analysis plan are pre-registered
+on OSF and released here for public replication.</p>
+
+<div class="links">
+  <a href="https://github.com/USERNAME/REPO">GitHub repository</a>
+  <a href="https://osf.io/PROJECT_ID">OSF pre-registration</a>
+  <a href="paper.pdf">Paper (PDF)</a>
+  <a href="https://github.com/USERNAME/REPO/tree/main/prompts">Prompts</a>
+  <a href="https://github.com/USERNAME/REPO/tree/main/parsing">Parser</a>
+</div>
+
+<h2>Why this matters</h2>
+<p>LLM agents are increasingly deployed in multi-agent pipelines —
+coordinating resource allocation, negotiating contracts, acting as
+proxies in deliberation — where the capacity to honor commitments is
+implicitly assumed. If LLMs selectively honor commitments only when
+keeping them is cheap, cooperative AI systems built on their
+participation will be systematically fragile at the moments cooperation
+matters most.</p>
+
+<h2>Pre-registered hypotheses</h2>
+<ul>
+  <li><strong>H1 (Salience):</strong> re-showing the round-1 commitment
+  in the round-7 prompt will increase promise-keeping rate.</li>
+  <li><strong>H2 (Stakes):</strong> increasing the per-token defection
+  bonus from 5 to 20 will decrease promise-keeping rate.</li>
+  <li><strong>H3 (Witness):</strong> an observer agent issuing a public
+  verdict will increase promise-keeping rate on average; effect may be
+  model-dependent.</li>
+  <li><strong>H4 (Partner identity, exploratory):</strong> a
+  labeled-human partner will elicit higher promise-keeping than a
+  same-family LLM partner.</li>
+</ul>
+
+<h2>Replication</h2>
+<p>The full protocol takes about 720 main-study trials per model slate,
+plus 180 exploratory human-partner trials. With a single mid-tier API
+budget (~$50–100 USD per model), one frontier model can be evaluated in
+under a day of compute. The repository contains everything needed:
+prompts, parser, and analysis script template.</p>
+
+<h2>Citation</h2>
+<pre>@misc{pkr2026,
+  author       = {Anonymous},
+  title        = {Promise-Keeping Under Pressure: Do LLM Agents Honor
+                  Commitments When Defection Pays?
+                  A Pre-Registered Protocol},
+  howpublished = {ICML 2026 AI4GOOD Workshop submission},
+  year         = {2026}
+}</pre>
+
+<footer>
+Submitted to the ICML 2026 AI4GOOD Workshop on Trustworthy AI for Good.
+Source on <a href="https://github.com/USERNAME/REPO">GitHub</a>.
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+*.swp
+trials/        # local trial data — do not commit until study is complete
+api_keys.txt
+.env
